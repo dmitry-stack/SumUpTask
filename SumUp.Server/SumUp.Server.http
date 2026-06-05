@@ -1,0 +1,6 @@
+@SumUp.Server_HostAddress = http://localhost:5173
+
+GET http://localhost:5295/api/places
+Accept: application/json
+
+###

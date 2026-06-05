@@ -25,6 +25,25 @@ The application fetches 100 unique beauty salons across 6 major districts of War
 - Google Places API (New Text Search API)
 
 ---
+## Engineering Decisions
+
+During development, several technical challenges were addressed to ensure data quality and application stability:
+
+1. **Bypassing the Google API Hard Limits:**
+   * *Challenge:* The Google Places API restricts single search queries to a maximum of 20 results per page and has a hard cap of 60 results overall.
+   * *Solution:* To guarantee a list of 100 salons the backend makes localized queries across 6 specific Warsaw districts (e.g., Śródmieście, Mokotów, Wola). 
+
+2. **Handling Missing and Inconsistent Data (Price Levels):**
+   * *Challenge:* Google rarely collects the `priceLevel` attribute for beauty salons.
+   * *Solution:* Missing prices are saved as `"Not specified"` on the backend and rendered as an `N/A` badge on the frontend, keeping the UI intact without misleading the user.
+
+3. **District Normalization:**
+   * *Challenge:* Sometimes Google's `addressComponents` do not return a district name.
+   * *Solution:* The backend intelligently falls back to the `RequestedDistrict` used in the initial query, ensuring no salon is left "orphaned" without a district.
+
+---
+
+---
 
 ## Prerequisites
 
@@ -132,4 +151,11 @@ places.db
 The database is automatically generated during the first application startup.
 
 ---
+
+## Future Improvements:
+1. **Database Migration to PostgreSQL:** Swap SQLite for a more robust relational database and implement proper Entity Framework Migrations.
+
+2. **Unit & Integration Tests:** Add  tests for backend data deduplication logic and Jest Testing Library tests to ensure UI components render correctly with missing data.
+
+3. **Dockerization:** Wrap both the frontend and backend into docker for easier deployments.
 
